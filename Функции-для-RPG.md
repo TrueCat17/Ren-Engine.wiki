@@ -279,7 +279,7 @@ $ register_character_animation(character, anim_name, path, xoffset, yoffset,
 
 ***
 
-**Выключить кат-сцену** 
+**Выключить кат-сцену**  
 `$ location_cutscene_off(t = 1.0, align = 'center', zoom = 1.2, obj = None)`  
 Где
 * `t` - время эффекта,
