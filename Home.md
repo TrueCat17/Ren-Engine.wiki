@@ -9,7 +9,7 @@ Ren-Engine - кроссплатформенный движок для 2D-игр,
 * Ren'Py-подобный формат файлов (совместимость не полная).
 * Скорость исполнения (в 130+ раз быстрее Ren'Py).
 
-[Здесь](https://drive.google.com/open?id=1TUzhBevm2dRokaPw19rMbAauXFzuxjLh) можно скачать, распаковать и запустить демку движка.
+[Отсюда](https://drive.google.com/open?id=1TUzhBevm2dRokaPw19rMbAauXFzuxjLh) можно скачать демку движка.
 
 ***
 
