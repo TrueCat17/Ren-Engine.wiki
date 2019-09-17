@@ -181,7 +181,7 @@ label start:
 
 Целый путь до картинки вычисляется как `directory + rpg_name + '_' + dress + '.png'`,
 где `dress` - одежда на персонаже (`'pioneer'`, `'swim'` и т. д.), задаваемая функцией `set_dress`
-([См. тут](#user-content-Одежда)).
+(см. [тут](#user-content-Одежда)).
 
 ***
 
@@ -278,7 +278,7 @@ $ register_character_animation(character, anim_name, path, xoffset, yoffset,
 
 ## Объект наблюдения
 
-Сказать камере **следить** не за ГГ, а за другим персонажем/местом в локации:  
+Сказать камере следить не за ГГ, а за другим персонажем/местом в локации:  
 `$ cam_to(obj, moving_time = 1.0, align = None, zoom = None)`  
 Где
 * `obj` - персонаж,
@@ -478,3 +478,8 @@ $ register_location_object_animation("obj_name", "anim_name", "directory", "main
 
 `remove_from_inventory("obj_name", count)` удаляет из инвентаря `count` объектов типа `obj_name` и
 возвращает кол-во объектов, которые нельзя удалить из-за их отсутствия.
+
+***
+
+[Далее ->](./Изображения-(ВН-спрайты))  
+[<- Назад](./Простейшие-примеры)
