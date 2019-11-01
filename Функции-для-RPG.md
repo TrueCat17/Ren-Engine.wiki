@@ -238,7 +238,7 @@ set_location_ambience('name', {None: 'sound/ambience/park_day.ogg'}) # это
 ## Регистрация анимации у персонажа
 
 ```renpy
-$ register_character_animation(character, anim_name, path, xoffset, yoffset,
+$ register_character_animation(character, "anim_name", "path", xoffset, yoffset,
                                count_frames, start_frame, end_frame, time = 1.0)
 ```
 Где
@@ -250,6 +250,29 @@ $ register_character_animation(character, anim_name, path, xoffset, yoffset,
 * `start_frame` - начальный кадр анимации,
 * `end_frame` - последний кадр анимации (включительно),
 * `time` - время, за которое анимация будет закончена.
+
+***
+
+## Запуск анимации у персонажа
+
+`$ character.start_animation("anim_name", repeat = 0, wait_time = -1)`  
+Где
+* `character` - персонаж,
+* `anim_name` - имя зарегистрированной анимации,
+* `repeat` определяет кол-во повторов после первого воспроизведения:
+	* если `repeat == 0`, повторов не будет,
+	* если `repeat < 0`, повторы будут длиться до тех пор, пока анимация не будет удалена или заменена.
+* `wait_time` - время (в сек.), на которое выполнение сценария ставится на паузу:
+	* Если меньше 0 (по умолчанию), то пауза продлится до тех пор, пока не пройдёт нужное кол-во повторов
+	(если они бесконечны, то ожидания нет).
+	* Если больше или равно 0, то пауза продлится указанное время.
+Эту анимацию можно "перемотать", нажав Пробел/Enter или кликнув по фону или кнопке "Далее".
+
+***
+
+## Удаление анимации у персонажа
+
+`$ character.remove_animation()`
 
 ***
 
@@ -278,13 +301,13 @@ $ register_character_animation(character, anim_name, path, xoffset, yoffset,
 
 ## Передвижение персонажа
 
-`$ character.move_to_place("place_name", is_run = False, end_stop_time = -1)`  
+`$ character.move_to_place("place_name", is_run = False, wait_time = -1)`  
 Где
 * `character` - персонаж,
 * `place_name` - название места, в которое он передвигается
 или список мест, в этом случае можно в конце списка указать индекс в этом списке, на который будет переход в конце цикла,
 * `is_run` - `True` (если бежит) или `False` (если идёт),
-* `exec_stop_time` - время (в сек.), на которое выполнение сценария ставится на паузу:
+* `wait_time` - время (в сек.), на которое выполнение сценария ставится на паузу:
 	* Если меньше 0 (по умолчанию), то пауза продлится до тех пор, пока персонаж не дойдёт до нужного места.
 	* Если больше или равно 0, то пауза продлится указанное время:
 		* Если время уже вышло, а персонаж ещё не дошёл, то происходит переход к следующей команде,
@@ -403,7 +426,7 @@ $ register_location_object("obj_name", "directory", "main_image", "free_image",
 
 ```renpy
 $ register_location_object_animation("obj_name", "anim_name", "directory", "main_image", "free_image",
-                                     xpos, ypos, 
+                                     xoffset, yoffset, 
                                      count_frames, start_frame, end_frame, time = 1.0)
 ```
 Где
@@ -413,7 +436,7 @@ $ register_location_object_animation("obj_name", "anim_name", "directory", "main
 * `main_image` - основное изображение с одинаковыми по размеру кадрами, расположенными горизонтально друг за другом (без расширения),
 * `free_image` - изображение с кадрами "карты проходимости", так же расположенными друг за другом (без расширения),  
 	Если кадры не одинаковы, то прохождение по ним игрока *во время их смены* нежелательно,
-* `xpos`, `ypos` - отступ относительно обычного состояния,
+* `xoffset`, `yoffset` - отступ относительно обычного состояния,
 * `count_frames` - количество кадров в `main_image`,
 * `start_frame` - начальный кадр анимации,
 * `end_frame` - последний кадр анимации (включительно),
@@ -452,7 +475,7 @@ $ register_location_object_animation("obj_name", "anim_name", "directory", "main
 
 ## Запуск анимации у объекта локации
 
-`$ obj.start_animation("anim_name", speed = 1.0, repeat = 0)`  
+`$ obj.start_animation("anim_name", speed = 1.0, repeat = 0, wait_time = -1)`  
 Где
 * `obj` - объект локации из списка, полученного вызовом `get_location_objects`,
 * `anim_name` - имя зарегистрированной анимации,
@@ -462,10 +485,15 @@ $ register_location_object_animation("obj_name", "anim_name", "directory", "main
 * `repeat` определяет кол-во повторов после первого воспроизведения:
 	* если `repeat == 0`, повторов не будет,
 	* если `repeat < 0`, повторы будут длиться до тех пор, пока анимация не будет удалена или заменена.
+* `wait_time` - время (в сек.), на которое выполнение сценария ставится на паузу:
+	* Если меньше 0 (по умолчанию), то пауза продлится до тех пор, пока не пройдёт нужное кол-во повторов
+	(если они бесконечны, то ожидания нет).
+	* Если больше или равно 0, то пауза продлится указанное время.
+Эту анимацию можно "перемотать", нажав Пробел/Enter или кликнув по фону или кнопке "Далее".
 
 ***
 
-## Удаление анимации
+## Удаление анимации у объекта
 
 Возврат к обычному изображению объекта:  
 `$ obj.remove_animation()`  
@@ -520,7 +548,7 @@ $ register_location_object_animation("obj_name", "anim_name", "directory", "main
 
 ## Наличие в инвентаре
 
-`has_in_inventory(obj_name, count)` возвращает `True`, если в инвентаре имеется `count` объектов типа `obj_name`, иначе - `False`.
+`has_in_inventory("obj_name", count)` возвращает `True`, если в инвентаре имеется `count` объектов типа `obj_name`, иначе - `False`.
 
 ***
 
