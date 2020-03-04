@@ -51,7 +51,7 @@
 Ширина и высота:  
 `get_image_size("image_path")`  
 Получить пиксель в точке (x, y) изображения "image_path" (число в формате RGBA, т. е. 0xRRGGBBAA):  
-`get_pixel("image_path", x, y)`
+`get_image_pixel("image_path", x, y)`
 
 ***
 
