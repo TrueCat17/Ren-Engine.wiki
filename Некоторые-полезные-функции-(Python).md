@@ -85,15 +85,20 @@
 
 ## ATL
 
-Получить ATL изображения ("список действий"), зарегистрированного командой image (см. начало главы Изображения):  
+Получить ATL изображения ("список действий"), зарегистрированного командой `image` (см. начало главы [Изображения](./Изображения-(ВН-спрайты))):  
 `get_image("image name")`  
+
 Например, если изображение было зарегистрировано так:  
-`image bg room = "images/bg/room.jpg"`  
+```renpy
+image bg room = "images/bg/room.jpg"
+```
+
 Или так:
 ```renpy
 image bg room:
 	"images/bg/room.jpg"
 ```
+
 То `get_image("bg room")` вернёт в обоих случаях `["images/bg/room.jpg"]` (конечно, если `default_decl_at` пуст, см. главу про [ATL](./ATL-(анимации-и-трансформации)))
 
 ***
@@ -118,11 +123,11 @@ image bg room:
 
 ## Метки
 
-Узнать, существует ли метка (label) some_label:  
+Узнать, существует ли метка (`label`) some_label:  
 `renpy.has_label("some_label")`  
-Прыгнуть (jump) на метку some_label:  
+Прыгнуть (`jump`) на метку some_label:  
 `renpy.jump("some_label")`  
-Вызвать (call) метку some_label:  
+Вызвать (`call`) метку some_label:  
 `renpy.call("some_label")`  
 Последние 2 функции действуют не сразу, а после окончания работы всего питон-кода, в котором они находятся, пример:
 ```renpy
@@ -156,8 +161,8 @@ python:
 
 Сделать скриншот (вызывается при нажатии на `P` (англ.) в диалог-боксе):  
 `make_screenshot(width = None, height = None)`  
-Если width == None, то присваивается ширина экрана, а у height - высота.  
-Скриншот сохраняется в resources/screenshots/ под именем screenshotNNNN.png
+Если `width` - `None`, то используется ширина экрана, а у `height` - высота.  
+Скриншот сохраняется в `resources/screenshots/` под именем `screenshotNNNN.png`
 
 ***
 
