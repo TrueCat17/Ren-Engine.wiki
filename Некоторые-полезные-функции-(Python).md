@@ -182,4 +182,9 @@ python:
 
 ***
 
+Получить время запуска текущего мода (в секундах, как и `time.time()`):  
+`get_mod_start_time()`
+
+***
+
 Также много интересного можно найти в `resources/mods/common/renpy_api.rpy`.
