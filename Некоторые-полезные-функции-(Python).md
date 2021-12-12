@@ -163,7 +163,7 @@ python:
 Сделать скриншот (вызывается при нажатии на `P` (англ.) в диалог-боксе):  
 `make_screenshot(width = None, height = None)`  
 Если `width` - `None`, то используется ширина экрана, а у `height` - высота.  
-Скриншот сохраняется в `resources/screenshots/` под именем `screenshotNNNN.png`
+Скриншот сохраняется в `var/screenshots/` под именем `screenshotNNNN.png`
 
 ***
 
