@@ -74,7 +74,7 @@
 
 ## Параметр из params.conf
 
-Получить параметр `"param"` из файла `resources/params.conf` как тип
+Получить параметр `"param"` из файла `params.conf` как тип
 `some_type` (один из `str`, `float`, `int` или `bool`):  
 `get_from_hard_config("param", some_type)`
 
@@ -151,7 +151,7 @@ python:
 
 Сделать скриншот (по умолчанию вызывается при нажатии на `P` (англ.)):  
 `make_screenshot(width = None, height = None)`  
-Если `width`, `height` - размеры к которым масштабируется скриншот до сохранения (`None` - не масштабировать).  
+Где `width` и `height` - размеры к которым масштабируется скриншот до сохранения (`None` - не масштабировать).  
 Скриншот сохраняется в `var/screenshots/` под именем `screenshotNNNN.png`.
 
 ***
