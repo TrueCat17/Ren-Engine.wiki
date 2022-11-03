@@ -349,6 +349,31 @@ Ren-Engine ведёт всю работу в кодировке `utf-8`.
 
 ***
 
+## Показывалось ли изображение
+
+`renpy.seen_image('rn happy')`  
+Возвращает `True` если показывалось, иначе - `False`.  
+Изображение `rn happy` зарегистрировано командой `image` (вроде `image rn happy = "images/sprites/rn/happy.png"`).
+
+***
+
+## Проигрывался ли аудио-файл
+
+`renpy.seen_audio('sound/music/road.ogg')`
+
+***
+
+## Посещалась ли метка
+
+`renpy.seen_label('label_name')`  
+Где `label_name` зарегистрирована так:  
+```renpy
+label label_name:
+	# ...
+```
+
+***
+
 ## Версия движка
 
 Узнать версию движка можно функцией `get_engine_version()`, которая возвращает строку вроде `0.9.6-2022.10.12`.  
