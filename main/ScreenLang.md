@@ -558,6 +558,14 @@ screen my_screen:
 		action exit_from_game
 ```
 
+Также у стилей есть методы (каждый использует кэширование в пределах кадра):
+* `get_current('xsize')` - получить текущее значение `xsize` с учётом размера окна и
+свойств-ограничений вроде `xsize_min` и `xsize_max`;
+* `get_ground(width = None, height = None)` - получить изображение `ground`, отмасштабированное до нужных размеров
+(при переданных `None` используются `get_current('xsize')` и `get_current('ysize')`) с сохранением размеров границ
+(которые берутся из "нестандартного" свойства `corner_sizes`) функцией `im.scale_without_borders`;
+* `get_hover(width = None, height = None)` - аналогично для свойства `hover`.
+
 ***
 
 ## Действие (action)
