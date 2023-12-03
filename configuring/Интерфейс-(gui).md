@@ -1,3 +1,12 @@
+Это статья о параметрах, настраиваемых в объекте `gui`.  
+Их бОльшая часть относится к диалог-боксу и скрину Истории (прошедших реплик),
+остальное - отдельные параметры экранов (Загрузка, Настройки...),
+не являющиеся свойствами стилей из
+[статьи](./Интерфейс-(стили))
+со стилями экранов.
+
+***
+
 Список gui-параметров для настройки интерфейса игры: диалог-бокса, nvl-режима, окна с историей реплик,
 кнопок внутри-игрового меню, экранов загрузки, сохранения и настроек и т. д.
 
@@ -306,25 +315,20 @@ Ren-Engine всегда позволяет игроку менять разре�
 
 ***
 
-## Заглавие
+## Быстрое меню
 
-Эти свойства используются для надписи "Загрузка" на экране загрузки и в прочих подобных обстоятельствах:
-* `gui.title_text_font = 'Calibri'` - шрифт,
-* `gui.title_text_size = 0.1` - размер шрифта,
-* `gui.title_text_color = '#FFF'` - цвет,
-* `gui.title_text_outlinecolor = '#000'` - цвет обводки (`None` - отключить обводку).
+Про быстрое меню есть [отдельная](./Быстрое-меню) статья.
 
+Параметры в `gui`-объекте:
+* `gui.quick_buttons_bg = im.rect('#0000')` - фон для контейнера с кнопками,
+* `gui.quick_buttons_bg_without_window = im.rect('#0000')` - тоже самое, но для случая с убранным (`window hide`) диалог-боксом,
+* `gui.quick_buttons_top_indent = 5` - расстояние между быстрым меню и диалог-боксом.
 
 ***
 
-## Текст интерфейса
+## Внутриигровое меню выбора
 
-Эти свойства принимают "обычные" текстовые поля во многих частях интерфейса:
-* `gui.interface_text_font = 'Calibri'` - шрифт,
-* `gui.interface_text_size = 25` - размер шрифта,
-* `gui.interface_text_color = '#FFF'` - цвет,
-* `gui.interface_text_outlinecolor = '#000'` - цвет обводки (`None` - отключить обводку),
-* `gui.interface_text_xalign = 'left'` - горизонтальное выравнивание текста в текстовом поле.
+`gui.choice_buttons_bg = im.rect('#0001')` - фон на весь экран позади кнопок.
 
 ***
 
@@ -336,120 +340,40 @@ Ren-Engine всегда позволяет игроку менять разре�
 * `gui.file_slot_rows = 3` - кол-во рядов ("строк"),
 * `gui.slot_pages = 10` - кол-во страниц сохранений.
 
-Фоны для экранов загрузки и сохранения:
-* `gui.load_bg = 'images/gui/menu/main/back.png'`,
-* `gui.save_bg = 'images/gui/menu/main/back.png'`.
-
-Свойства для каждого отдельного слота:
-* `gui.slot_hover    = 'images/gui/save_load/hover.png'` - обычное наложение,
-* `gui.slot_selected = 'images/gui/save_load/selected.png'` - наложение для "выделенного" слота,
-* `gui.slot_spacing = 0.01` - расстояние между слотами.
-
-Свойства для текста слота (дата его создания):
-* `gui.slot_text_xpos = 5` - X-координата в слоте,
-* `gui.slot_text_ypos = 5` - Y-координата,
-* `gui.slot_text_font = 'Calibri'` - шрифт,
-* `gui.slot_text_size = 0.04` - размер шрифта,
-* `gui.slot_text_color = '#FFF'` - цвет,
-* `gui.slot_text_outlinecolor = '#000'` - цвет обводки (`None` - отключить обводку).
+* `gui.slot_hover    = 'images/gui/save_load/hover.png'` - изображение для наложения поверх скриншота сохранения,
+* `gui.slot_selected = 'images/gui/save_load/selected.png'` - изображение для выделенного слота,
+* `gui.slot_width  = None` - ширина слота (`None` - auto),
+* `gui.slot_height = None` - высота (`None` - auto),
+* `gui.slot_image_processing = None` - `None` или функция, принимающая изображение слота и возвращающая его после какой-либо обработки
+(например, после применения маски для закругления углов).
 
 ***
 
-## Обычная кнопка
+## Фон
 
-Эти свойства используются в "обычных" местах интерфейса - в скринах загрузки, сохранения и в настройках:
-* `gui.button_width = 175` - ширина,
-* `gui.button_height = 25` - высота,
-* `gui.button_ground = style.textbutton.ground` - путь к изображению с обычным состоянием,
-* `gui.button_hover  = style.textbutton.hover` - с изображением при наведённом курсоре мыши,
-* `gui.button_text_font = 'Calibri'` - шрифт,
-* `gui.button_text_size = 15` - размер шрифта,
-* `gui.button_text_color = '#FFF'` - цвет,
-* `gui.button_text_outlinecolor = None` - цвет обводки (`None` - отключить обводку),
-* `gui.button_text_xalign = 0.5` - горизонтальное выравнивание текста в кнопке.
+Указать общий фон для всех меню:  
+`gui.main_bg = 'images/gui/menu/main/back.png'`
 
-***
-
-## Кнопка меню выбора
-
-![Choice menu](./images/choice_menu.jpg)
-
-Описание свойств см. выше в абзаце "Обычная кнопка":
-* `gui.choice_button_width = None` - ширина (`None` - auto),
-* `gui.choice_button_height = 34`,
-* `gui.choice_button_ground = style.textbutton.ground`,
-* `gui.choice_button_hover  = style.textbutton.hover`,
-* `gui.choice_button_text_font = 'Calibri'`,
-* `gui.choice_button_text_size = 20`,
-* `gui.choice_button_text_color = '#FFF'`,
-* `gui.choice_button_text_outlinecolor = None`,
-* `gui.choice_button_text_xalign = 0.5`.
-
-`gui.choice_spacing = 10` - расстояние между кнопками этой группы кнопок.
-
-***
-
-## Кнопка быстрого меню
-
-Быстрое меню содержит часто используемые кнопки и находится снизу экрана.
-
-Описание свойств см. выше в абзаце "Обычная кнопка":
-* `gui.quick_button_width  = None` - ширина (`None` - auto),
-* `gui.quick_button_height = 20`,
-* `gui.quick_button_ground = im.rect('#00000002')`,
-* `gui.quick_button_hover  = im.rect('#00000002')`,
-* `gui.quick_button_text_font = 'Calibri'`,
-* `gui.quick_button_text_size = 16`,
-* `gui.quick_button_text_color = '#DDD'`,
-* `gui.quick_button_text_outlinecolor = '#000'`,
-* `gui.quick_button_text_xalign = 0.5`.
-
-***
-
-## Страничная кнопка
-
-Данные свойства используются для кнопок, переключающих разделы (в настройках) или страницы
-(в скринах сохранения/загрузки, см. на кнопки слева в изображении абзаца "Слоты сохранения" выше).
-
-Описание свойств см. выше в абзаце "Обычная кнопка":
-* `gui.page_button_width = 0.10`,
-* `gui.page_button_height = 0.06`,
-* `gui.page_button_ground = style.textbutton.ground`,
-* `gui.page_button_hover  = style.textbutton.hover`,
-* `gui.page_button_text_font = 'Calibri'`,
-* `gui.page_button_text_size = 0.035`,
-* `gui.page_button_text_color = '#FFF'`,
-* `gui.page_button_text_outlinecolor = None`,
-* `gui.page_button_text_xalign = 0.5`.
-
-`gui.page_spacing = 0.007` - расстояние между кнопками этой группы кнопок.
+Также вместо `main_bg` можно использовать `load_bg`, `save_bg` или `prefs_bg` для установки
+фонов непосредственно у скринов загрузки, сохранения и настроек соответственно.
 
 ***
 
 ## Элементы экрана настроек
 
-* `gui.prefs_bg = 'images/gui/menu/main/back.png'` - фон,
-* `gui.prefs_xindent = 0.1` - отступ от краёв, который учитывается в размере группы кнопок для переключения разделов.
+* `gui.prefs_mods_in_page = 8` - кол-во модов на 1 странице в списке модов.
 
-Свойства кнопки для булевых/логических состояний (да/нет, включено/отключено),
-описание свойств см. выше в абзаце "Обычная кнопка":
-* `gui.prefs_bool_width = 0.6`,
-* `gui.prefs_bool_height = 25`,
-* `gui.prefs_bool_ground = im.rect('#00000002')`,
-* `gui.prefs_bool_hover  = im.rect('#00000010')`,
-* `gui.prefs_bool_text_font = 'Calibri'`,
-* `gui.prefs_bool_text_size = 20`,
-* `gui.prefs_bool_text_color = '#FFF'`,
-* `gui.prefs_bool_text_outlinecolor = '#000'`,
-* `gui.prefs_bool_text_xalign = 0.5`.
+* `gui.prefs_std_btn_params = (5, 1)` - параметры по умолчанию для кнопок в настройках
+(отношение ширины к высоте и множитель для высоты относительно `style.[prefs_]menu_button.ysize`),
+см. статью [Экран настроек](./Экран-настроек).
 
-Свойства для полосы:
-* `gui.prefs_bar_width = 0.3` - ширина,
-* `gui.prefs_bar_height = 25` - высота.
+Текст для кнопок около полоски бара:
+* `gui.bar_minus_text = '-'`
+* `gui.bar_plus_text  = '+'`
 
-Для настроек текста см. свойства `gui.interface_text_*` выше (абзац "Текст интерфейса").  
-Для настроек кнопок см. свойства `gui.button_*` выше (абзац "Обычная кнопка").
-
+Текст для кнопок "предыдущее значение" и "следующее значение" (например, в настройках времени между автосохранениями):
+* `gui.back_button_text = '<-'`
+* `gui.next_button_text = '->'`
 
 ***
 
@@ -473,6 +397,9 @@ Ren-Engine всегда позволяет игроку менять разре�
 * `gui.vbar_ground = im.rotozoom(gui.bar_ground, 90, 1)`,
 * `gui.vbar_hover  = im.rotozoom(gui.bar_hover , 90, 1)`.
 
+Не забудьте сделать это (обновить их) при изменении тех путей.  
+Хотя обычно проще оставить эти пути в стандартных значениях, просто заменив нужные изображения на свои.
+
 ***
 
-[Далее ->](./Быстрое-меню)
+[Далее ->](./Интерфейс-(стили))
