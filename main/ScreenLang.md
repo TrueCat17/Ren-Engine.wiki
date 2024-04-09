@@ -48,7 +48,7 @@ comp [main_param]:
 ```renpy
 python:
 	def my_func(a = 123):
-		print a
+		print(a)
 ```
 
 Теперь попробуем вызвать эту функцию при нажатии на Enter:  
@@ -613,7 +613,7 @@ screen my_screen:
 ```renpy
 $ my_var = 123
 key "SPACE" action AddVariable('my_var', 321)
-$ print my_var
+$ print(my_var)
 ```
 
 `GetSetAttr('path.to.some.prop', value = _undefined, obj = None)` отвечает за установку и чтение свойств.  
