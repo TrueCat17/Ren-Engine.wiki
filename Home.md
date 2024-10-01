@@ -9,7 +9,7 @@
 * Ren'Py-подобный формат файлов (совместимость неполная).
 * Скорость исполнения (в 130+ раз быстрее Ren'Py).
 
-[Отсюда](https://drive.google.com/open?id=1TUzhBevm2dRokaPw19rMbAauXFzuxjLh)
+[Отсюда](https://raw.githubusercontent.com/TrueCat17/RE-Demo-upd-sys/master/zips/demo.zip)
 можно скачать демку движка.
 
 Лаунчер для создания проектов и управления ими можно скачать в статье
