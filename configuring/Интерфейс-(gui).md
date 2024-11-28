@@ -246,6 +246,9 @@ Ren-Engine всегда позволяет игроку менять разре�
 Очистить экран от предыдущих реплик: `$ nvl_clear()`.  
 Включить обычный (`adv`) режим: `$ set_mode_adv()`.
 
+* `gui.nvl_bg = im.rect('0005')` - изображение для фона,
+* `gui.nvl_top_indent` - отступ текста от верхнего края экрана.
+
 * `gui.nvl_height = None` - высота записи (`None` - auto),
 * `gui.nvl_spacing = 10` - расстояние между записями (учитывается, если `nvl_height = None`).
 
@@ -262,6 +265,12 @@ Ren-Engine всегда позволяет игроку менять разре�
 * `gui.nvl_text_ypos = 0`,
 * `gui.nvl_text_width = 0.6`,
 * `gui.nvl_text_xalign = 0.0`.
+
+Префиксы и суффиксы для имени и текста в nvl-режиме:
+* `gui.nvl_name_prefix = ''`,
+* `gui.nvl_name_suffix = ':'`,
+* `gui.nvl_text_prefix = ''`,
+* `gui.nvl_text_suffix = ''`.
 
 И отдельно свойства для текстового поля реплики при условии, что имя является пустым:
 * `gui.nvl_thought_xpos = 0.1`,
