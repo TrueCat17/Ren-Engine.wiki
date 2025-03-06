@@ -111,13 +111,6 @@ image bg room:
 
 ***
 
-## Проверка существования спрайта
-
-Узнать, было ли зарегистрировано изображение командой `image`:  
-`image_was_registered("bg room")`
-
-***
-
 ## Скрины
 
 Показать скрин с именем `screen_name`:  
@@ -126,6 +119,38 @@ image bg room:
 `hide_screen("screen_name") # или renpy.hide_screen`  
 Узнать, отображается ли:  
 `has_screen("screen_name")  # или renpy.has_screen`
+
+***
+
+## Спрайты
+
+Был ли зарегистрирован спрайт с именем `"bg room"`:  
+`image_was_registered("bg room")`  
+или  
+`renpy.has_image("bg room")`
+
+Показывается ли сейчас спрайт с тэгом (псевдонимом, `as`) `spr`:  
+`renpy.showing("spr")`  
+Если в переданной строке есть пробел, то учитывается только то, что находится перед ним.
+
+Очистить сцену:  
+`renpy.scene()`
+
+Показать спрайт:  
+`renpy.show(image_name, tag = None, behind = None, at = None, effect = None, is_scene = False)`  
+Здесь:
+* `image_name` - имя изображения;
+* `tag` - псевдоним (при `None` берётся первое слово из `image_name`);
+* `behind` - псевдоним спрайта, позади которого нужно поставить этот спрайт;
+* `at` - трансформация (вроде `left` или `center`);
+* `effect` - эффект (вроде `fade` или `Dissolve(2.5)`);
+* `is_scene` - является ли изображение фоном (позволяет оптимизировать эффекты).
+
+Скрыть спрайт:  
+`renpy.hide(image_name, effect = None)`  
+Здесь:
+* `image_name` - псевдоним (или имя изображения, из которого оно будет взято автоматически);
+* `effect` - эффект.
 
 ***
 
