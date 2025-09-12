@@ -1,8 +1,14 @@
 ## Вывод сообщений и ошибок в окне
 
-`out_msg("from", "error_description")`
+`out_msg('from', 'error_description', *params)`
 
-Для удобства также выводится весь python-стек и идёт запись всего выведенного текста в лог-файл (`../var/log.txt`).
+Для удобства также выводится весь python-стек и идёт запись всего выведенного текста в лог-файл (`../var/log.txt`).  
+Список дополнительных параметров "вставляется" в строку `error_description` (через оператор `%`) и может отсутствовать.
+
+Это тоже делается для удобства, ведь вызывать  
+`out_msg('register_place', 'Place <%s> in location <%s> already registered', place_name, location_name)`  
+удобнее, чем  
+`out_msg('register_place', 'Place <%s> in location <%s> already registered' % (place_name, location_name))`
 
 ***
 
