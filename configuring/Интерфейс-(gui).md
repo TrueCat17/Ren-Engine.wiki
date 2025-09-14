@@ -107,16 +107,45 @@ Ren-Engine всегда позволяет игроку менять разре�
 Изображение для диалог-бокса:
 * `gui.dialogue_box_bg = 'images/gui/dialogue/voice.png'`.
 
+***
+
+## Префиксы и суффиксы
+
+Для имени и текста диалога:
+* `gui.name_prefix = ''`,
+* `gui.name_suffix = ''`,
+* `gui.text_prefix = ''`,
+* `gui.text_suffix = ''`.
+
+Для них же, но в режиме `nvl` (см. далее):
+* `gui.nvl_name_prefix = ''`,
+* `gui.nvl_name_suffix = ':'`,
+* `gui.nvl_text_prefix = ''`,
+* `gui.nvl_text_suffix = ''`.
+
+Для них же, но в окне истории диалога:
+* `gui.history_name_prefix = ''`,
+* `gui.history_name_suffix = ':'`,
+* `gui.history_text_prefix = ''`,
+* `gui.history_text_suffix = ''`.
+
+Самые частые примеры использования:
+* Добавление двоеточия после имени в `nvl` и/или `history`;
+* Добавление `~ ` и ` ~` в начале и конце текста для "мыслей" главного персонажа;
+* Добавление `[` и `]` в начале и конце реплик "туториала".
+
+Для изменения этих свойств у отдельных персонажей (а не у всех сразу), можно указать нужное свойство при его создании,
+заменив `name` на `who`, а `text` на `what`, например:  
+`rn = Character('Ren', nvl_what_suffix = '!')`
+
+***
+
 ## dialogue_text
 
 Свойства этого блока - это свойства по умолчанию для реплик всех персонажей.  
 Чтобы изменить их для отдельного персонажа, следует передать ему при создании нужные `what_*`-параметры.  
 Пример изменения шрифта:  
 `rn = Character('Ren', what_font = 'Arial')`
-
-Префикс и суффикс:
-* `gui.dialogue_text_prefix = ''`,
-* `gui.dialogue_text_suffix = ''`.
 
 * `gui.dialogue_text_font = 'Calibri'` - шрифт,
 * `gui.dialogue_text_size = 0.035` - размер шрифта,
@@ -168,10 +197,6 @@ Ren-Engine всегда позволяет игроку менять разре�
 `rn = Character('Ren', color = '#FFF')`  
 `rn = Character('Ren', who_color = '#FFF')`
 
-
-Префикс и суффикс:
-* `gui.name_text_prefix = ''`
-* `gui.name_text_suffix = ''`
 
 * `gui.name_text_font = 'Calibri'` - шрифт,
 * `gui.name_text_size = 0.04` - размер шрифта,
@@ -266,12 +291,6 @@ Ren-Engine всегда позволяет игроку менять разре�
 * `gui.nvl_text_width = 0.6`,
 * `gui.nvl_text_xalign = 0.0`.
 
-Префиксы и суффиксы для имени и текста в nvl-режиме:
-* `gui.nvl_name_prefix = ''`,
-* `gui.nvl_name_suffix = ':'`,
-* `gui.nvl_text_prefix = ''`,
-* `gui.nvl_text_suffix = ''`.
-
 И отдельно свойства для текстового поля реплики при условии, что имя является пустым:
 * `gui.nvl_thought_xpos = 0.1`,
 * `gui.nvl_thought_ypos = 0`,
@@ -303,6 +322,10 @@ Ren-Engine всегда позволяет игроку менять разре�
 * `gui.history_height = None` - высота записи (`None` - auto),
 * `gui.history_spacing = 5` - расстояние между записями (учитывается, если `history_height = None`).
 
+Свойства, которые могут переопределяться для отдельного персонажа:
+* `gui.history_name_bg = None` - фон для имени (`None` - не использовать),
+* `gui.history_name_bg_style = None` - стиль для изображения фона имени.
+
 Параметры текстового поля для имени:
 * `gui.history_name_xpos = 150`,
 * `gui.history_name_ypos = 0`,
@@ -320,6 +343,23 @@ Ren-Engine всегда позволяет игроку менять разре�
 * `gui.history_thought_ypos = 0`,
 * `gui.history_thought_width = 0.6`,
 * `gui.history_thought_xalign = 0.0`.
+
+Дополнительно:
+
+* `history.title_text = ''` - заголовок,
+* `history_title` - стиль для заголовка.
+
+* `gui.history_bg = im.rect('#181818BB')` - фон для окна истории диалогов,
+* `history.xsize = None` - ширина этого фона (`None` - автоматически, исходя из ширины компонентов и отступов),
+* `history.ysize = 0.95` - высота,
+* `history.bg_corner_sizes = 0` - размер "немасштабируемых" краёв (см. `corner_sizes` в статье про [ScreenLang](./ScreenLang)),
+* `history.padding = [15, 10, 15, 10] # left, top, right, bottom` - отступы от краёв фона.
+
+Настройка вертикального слайдера для перемотки (`None` - auto):
+* `history.slider_ground = None` - изображение "пустого прогресс-бара" (`None` - `gui.vbar_ground`, см. далее),
+* `history.slider_hover  = None` - "заполненного" (`None` - `gui.vbar_hover`),
+* `history.slider_button_style = None` - стиль кнопок "вверх"/"вниз",
+* `history.slider_width = 25` - ширина слайдера (в пикселях, целое число).
 
 ***
 
