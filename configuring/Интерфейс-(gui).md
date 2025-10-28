@@ -319,6 +319,7 @@ Ren-Engine всегда позволяет игроку менять разре�
 Длина истории:  
 `config.history_length = 50`
 
+* `gui.history_fog_alpha = 0.01` - непрозрачность "тумана" позади экрана истории,
 * `gui.history_height = None` - высота записи (`None` - auto),
 * `gui.history_spacing = 5` - расстояние между записями (учитывается, если `history_height = None`).
 
